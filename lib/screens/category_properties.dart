@@ -33,7 +33,6 @@ class CategoryPropertiesScreen extends StatelessWidget {
               'Filter Key (CSV/Database Column): "$categoryId"',
               style: TextStyle(color: Colors.grey[600]),
             ),
-            // Later, your API/Database fetch will query using `categoryId`
           ],
         ),
       ),

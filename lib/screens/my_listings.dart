@@ -200,11 +200,11 @@ class _MyListingsView extends StatelessWidget {
                               width: 48,
                               height: 48,
                               fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => CircleAvatar(
+                              errorBuilder: (_, _, _) => CircleAvatar(
                                 radius: 24,
                                 backgroundColor: Theme.of(
                                   context,
-                                ).primaryColor.withOpacity(0.1),
+                                ).primaryColor.withValues(alpha: 0.1),
                                 child: Icon(
                                   property.icon,
                                   color: Theme.of(context).primaryColor,
@@ -216,7 +216,7 @@ class _MyListingsView extends StatelessWidget {
                             radius: 24,
                             backgroundColor: Theme.of(
                               context,
-                            ).primaryColor.withOpacity(0.1),
+                            ).primaryColor.withValues(alpha: 0.1),
                             child: Icon(
                               property.icon,
                               color: Theme.of(context).primaryColor,
@@ -237,8 +237,8 @@ class _MyListingsView extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: isPublished
-                                ? Colors.green.withOpacity(0.15)
-                                : Colors.orange.withOpacity(0.15),
+                                ? Colors.green.withValues(alpha: 0.15)
+                                : Colors.orange.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(

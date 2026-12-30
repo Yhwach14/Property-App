@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../bloc/category_bloc.dart';
+
+import '../bloc/auth_bloc.dart';
+import '../bloc/auth_state.dart';
+import '../widgets/capsule_nav_scaffold.dart';
+import '../widgets/floating_capsule_nav_bar.dart';
 import 'categories.dart';
-import 'settings.dart';
 import 'favorites.dart';
+import 'settings.dart';
 
 class Tapscreen extends StatefulWidget {
   const Tapscreen({super.key});
@@ -25,44 +29,86 @@ class _TapscreenState extends State<Tapscreen> {
 
   @override
   Widget build(BuildContext context) {
-    Widget activePage = const CategoriesScreen();
-
-    if (_selectedPageIndex == 1) {
-      activePage = const FavoritesScreen();
-    }
-    if (_selectedPageIndex == 2) {
-      activePage = const SettingsScreen();
-    }
-
-    return BlocProvider(
-      create: (context) => CategoryBloc(),
-      child: Scaffold(
-        // SafeArea prevents content from hiding behind the phone notch/status bar
-        body: SafeArea(child: activePage),
-        bottomNavigationBar: BottomNavigationBar(
-          onTap: _selectPage,
+    return BlocBuilder<AuthBloc, AuthState>(
+      builder: (context, authState) {
+        return CapsuleNavScaffold(
           currentIndex: _selectedPageIndex,
-          showSelectedLabels: false,
-          showUnselectedLabels: false,
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home_outlined),
-              activeIcon: Icon(Icons.home),
+          onChanged: _selectPage,
+          items: [
+            const CapsuleNavItem(
               label: 'Home',
+              icon: Icons.home_outlined,
+              activeIcon: Icons.home_rounded,
             ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.star_border),
-              activeIcon: Icon(Icons.star),
+            const CapsuleNavItem(
               label: 'Favorites',
+              icon: Icons.star_border_rounded,
+              activeIcon: Icons.star_rounded,
             ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.settings_outlined),
-              activeIcon: Icon(Icons.settings),
+            CapsuleNavItem(
               label: 'Settings',
+              icon: Icons.settings_outlined,
+              activeIcon: Icons.settings,
+              child: _SettingsNavAvatar(authState: authState),
             ),
           ],
+          body: SafeArea(
+            bottom: false,
+            child: IndexedStack(
+              index: _selectedPageIndex,
+              children: const [
+                CategoriesScreen(),
+                FavoritesScreen(),
+                SettingsScreen(),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SettingsNavAvatar extends StatelessWidget {
+  const _SettingsNavAvatar({required this.authState});
+
+  final AuthState authState;
+
+  @override
+  Widget build(BuildContext context) {
+    final user = authState.user;
+    final initial = user != null && user.firstName.isNotEmpty
+        ? user.firstName[0].toUpperCase()
+        : null;
+
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      width: 34,
+      height: 34,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: colorScheme.outline.withValues(alpha: 0.7),
+          width: 1.5,
         ),
+        color: colorScheme.primary.withValues(alpha: 0.16),
       ),
+      alignment: Alignment.center,
+      child: initial == null
+          ? Icon(
+              Icons.person_rounded,
+              color: colorScheme.onSurface,
+              size: 20,
+            )
+          : Text(
+              initial,
+              style: TextStyle(
+                color: colorScheme.onSurface,
+                fontWeight: FontWeight.w700,
+                fontSize: 14,
+              ),
+            ),
     );
   }
 }
