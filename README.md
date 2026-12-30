@@ -2,6 +2,14 @@
 
 A Flutter app for browsing property rentals — apartments, villas, motels, cabins — built as the client half of a full-stack learning project. The backend is a hand-built [NestJS API](#) (see its own README for details); this app exercises every layer of it: public browsing, JWT auth, and an owner-facing flow for managing listings.
 
+## ScreenShots
+
+<img width="1280" height="2856" alt="Screenshot_1798648594" src="https://github.com/user-attachments/assets/2a565859-cbf3-4bec-b3c3-f07a953edec1" />
+<img width="1280" height="2856" alt="Screenshot_1798648625" src="https://github.com/user-attachments/assets/d4927966-4b6a-4ff7-80cd-8beaaca744c2" />
+<img width="1280" height="2856" alt="Screenshot_1798648612" src="https://github.com/user-attachments/assets/2e749202-e183-4d13-961c-a99c1febba37" />
+<img width="1280" height="2856" alt="Screenshot_1798648601" src="https://github.com/user-attachments/assets/eda7e924-176b-4c3c-9fb4-44cd11e41062" />
+
+
 ## Features
 
 - **Browse & filter** — property cards with cover photos, price, and specs, filterable by type via a multi-select bottom sheet
